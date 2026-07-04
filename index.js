@@ -12,7 +12,7 @@ app.use(cors())
 app.use(bodyParser.json());
 
 // MongoDB Connection
-mongoose.connect('mongodb+srv://hariharan20cs022_db_user:Harish0222@cluster0.rlvowis.mongodb.net/blogDB?retryWrites=true&w=majority').then(()=>{
+mongoose.connect(process.env.MONGO_URI).then(()=>{
     console.log("Connection Successfull")
 })
 
