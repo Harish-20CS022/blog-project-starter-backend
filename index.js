@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 // server.js
 
 const express = require('express');
@@ -6,9 +8,22 @@ const mongoose = require('mongoose');
 const cors = require("cors")
 
 const app = express();
-app.use(cors({
-  origin: "https://blog-project-starter-frontend-nine.vercel.app"
-}))
+
+const corsOptions = {
+  origin: function (origin, callback) {
+    if (
+      !origin ||
+      origin === "https://blog-project-starter-frontend-nine.vercel.app" ||
+      /^https:\/\/blog-project-starter-frontend-.*\.vercel\.app$/.test(origin)
+    ) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  }
+};
+
+app.use(cors(corsOptions));
 
 // Middleware
 app.use(bodyParser.json());
